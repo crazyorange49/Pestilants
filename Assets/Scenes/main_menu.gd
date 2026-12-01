@@ -7,6 +7,7 @@ extends Control
 ## The Start / Options / Exit column, and the options panel it toggles with.
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 @onready var options: Panel = $Panel/Options
+@onready var how_to_play: PanelContainer = $HowToPlay
 const STARTER_KIT_SELECT_PATH := "res://Assets/Scenes/UI/StarterKit/StarterKitSelect.tscn"
 
 ## Also used as the "back to menu" handler, since re-running it restores the
@@ -15,6 +16,7 @@ const STARTER_KIT_SELECT_PATH := "res://Assets/Scenes/UI/StarterKit/StarterKitSe
 func _ready() -> void:
 	v_box_container.visible = true
 	options.visible = false
+	how_to_play.visible = false
 	$Title.visible = true
 
 func _on_start_button_pressed() -> void:
@@ -25,6 +27,16 @@ func _on_options_button_pressed() -> void:
 	v_box_container.visible = false
 	options.visible = true
 	$Title.visible = false
+
+
+func _on_how_to_play_button_pressed() -> void:
+	v_box_container.visible = false
+	how_to_play.visible = true
+	$Title.visible = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and (how_to_play.visible or options.visible):
+		_ready()
 
 
 ## Quits the application.

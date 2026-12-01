@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://vuspus5ab6rg" path="res://Assets/Scenes/audio_control.gd" id="2_cbhea"]
 [ext_resource type="Texture2D" uid="uid://tree25n21hra" path="res://Assets/Sprites/IMG_0332.png" id="2_tanm1"]
 [ext_resource type="Script" uid="uid://h8uu3vrf37iw" path="res://Assets/Scenes/full_screen.gd" id="3_cbhea"]
-[ext_resource type="Script" uid="uid://cljiowb1uch50" path="res://Assets/Scenes/UI/title_logo.gd" id="4_logo"]
 [ext_resource type="FontFile" uid="uid://dndnxppxtawe6" path="res://Assets/UI/Fonts/Lato-Black.ttf" id="5_logofont"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77rv3"]
@@ -59,6 +58,37 @@ thickness = 6
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_cbhea"]
 color = Color(0, 0.16470589, 0.9254902, 1)
 thickness = 6
+
+[sub_resource type="StyleBoxFlat" id="SB_HowWindow"]
+bg_color = Color(0.9490196, 0.8784314, 0.7372549, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 8
+border_color = Color(0.2901961, 0.19215687, 0.1254902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.36078432)
+shadow_size = 14
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="SB_HowSign"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.30588236, 0.6039216, 0.20392157, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.16078432, 0.36078432, 0.10980392, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
 [node name="MainMenu" type="Control" unique_id=1005490298]
 layout_mode = 3
@@ -182,7 +212,7 @@ anchor_bottom = 0.5
 offset_left = -31.869995
 offset_top = -174.505
 offset_right = 189.63
-offset_bottom = -26.50476
+offset_bottom = 26.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 11
@@ -201,6 +231,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_fsbqx")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cbhea")
 text = "Start
 "
+
+[node name="HowToPlay_button" type="Button" parent="VBoxContainer" unique_id=1433525233]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.034622476, 0.0037389644, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_77rv3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fsbqx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cbhea")
+text = "How to Play"
 
 [node name="Options_button" type="Button" parent="VBoxContainer" unique_id=78747815]
 layout_mode = 2
@@ -232,7 +276,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_cbhea")
 text = "Exit
 "
 
-[node name="Title" type="Control" parent="." unique_id=1162539313]
+[node name="Title" type="RichTextLabel" parent="." unique_id=1162539313]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -246,14 +290,95 @@ offset_bottom = -195.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("4_logo")
-font = ExtResource("5_logofont")
-pest_letters = 5
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.16, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.02, 0.08, 0.55)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 24
+theme_override_fonts/normal_font = ExtResource("5_logofont")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[center][color=#a866f2]Pesti[/color][color=#8ce040]lants[/color][/center]"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="HowToPlay" type="PanelContainer" parent="." unique_id=814527315]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -371.5
+offset_top = -335.5
+offset_right = 448.5
+offset_bottom = 256.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("SB_HowWindow")
+
+[node name="Pad" type="MarginContainer" parent="HowToPlay" unique_id=543501790]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="Rows" type="VBoxContainer" parent="HowToPlay/Pad" unique_id=1927575717]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleSign" type="PanelContainer" parent="HowToPlay/Pad/Rows" unique_id=732915489]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("SB_HowSign")
+
+[node name="Title" type="Label" parent="HowToPlay/Pad/Rows/TitleSign" unique_id=1332993475]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98039216, 0.8862745, 1)
+theme_override_colors/font_outline_color = Color(0.10196079, 0.24313726, 0.07058824, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "How to Play"
+
+[node name="Body" type="RichTextLabel" parent="HowToPlay/Pad/Rows" unique_id=157914499]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.36078432, 0.27058825, 0.16862746, 1)
+theme_override_constants/line_separation = 3
+theme_override_constants/paragraph_separation = 10
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+bbcode_enabled = true
+text = "[b][color=#2e6b1c]WASD[/color][/b] move     [b][color=#2e6b1c]E[/color][/b] use     [b][color=#2e6b1c]1-9 / Scroll[/color][/b] pick a hotbar slot     [b][color=#2e6b1c]Esc[/color][/b] pause
+[b]Day[/b] - Buy plants at the shop with [b]E[/b], then stand on the brown soil and press [b]E[/b] to plant. Decoys go anywhere off the soil.
+[b]Growing[/b] - New plants take one night to grow. Seedlings can't fight and don't count yet.
+[b]Start the night[/b] - With an empty hotbar slot selected, stand in front of the house and press [b]E[/b].
+[b]Night[/b] - Bugs hunt your grown plants. Have at least one alive at dawn to win the night. If you own the Farm Bell? Press [b]E[/b] beside it to hit every bug at once.
+[b]Goal[/b] - Survive [b]7 nights[/b] to save the farm. Squashed bugs drop seeds, and you earn more each day."
+scroll_active = false
+
+[node name="Back" type="Button" parent="HowToPlay/Pad/Rows" unique_id=813911256]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_77rv3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fsbqx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cbhea")
+text = "Back"
 
 [connection signal="pressed" from="Panel/Options/Back" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="Panel/Options/Audio_control" to="Panel/Options/Audio_control" method="_on_value_changed"]
 [connection signal="toggled" from="Panel/Options/FullScreen" to="." method="_on_full_screen_toggled"]
 [connection signal="toggled" from="Panel/Options/FullScreen" to="Panel/Options/FullScreen" method="_on_toggled"]
 [connection signal="pressed" from="VBoxContainer/Start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HowToPlay_button" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Options_button" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="HowToPlay/Pad/Rows/Back" to="." method="_on_back_pressed"]

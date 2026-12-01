@@ -25,6 +25,14 @@ signal nightLost
 @onready var shop = $Shop
 
 @export var starterKit: StarterKit
+
+@export_group("Waves")
+@export var aphidsPerNight: float = 2.0
+@export var fliesStartAfter: int = 3
+@export var fliesPerNight: float = 1.5
+@export var wormsStartAfter: int = 5
+@export var wormsPerNight: float = 1.0
+@export var dawnSeedIncome: int = 15
  
 ## Snapshot of the enemy count taken at startup. Map.numberOfEnemies is the
 ## live figure that actually drives the waves.
@@ -54,8 +62,10 @@ func _ready() -> void:
 	
 
 func _nightEnded() -> void:
+	var survived := currentNumberOfPlants > 0
 	dayAndNight.startDay()
-	if currentNumberOfPlants > 0:
+	player.changeRenewalSeedCount(dawnSeedIncome)
+	if survived:
 		nightSurvived()
 	else:
 		nightLoss()
@@ -72,11 +82,11 @@ func _nightEnded() -> void:
 func nextNight() -> void:
 	currentNight += 1
 	dayAndNight.startNight()
-	enemyManager.prepareSpawn("aphid", 2.0, 1, currentNight) # mob type, multiplier, # of spawn points, current night
-	if nightsSurived >= 3:
-		enemyManager.prepareSpawn("fly", 1.5, 1, currentNight) # mob type, multiplier, # of spawn points, current night
-	if nightsSurived >= 5:
-		enemyManager.prepareSpawn("worm", 1.0, 1, currentNight) # mob type, multiplier, # of spawn points	
+	enemyManager.prepareSpawn("aphid", aphidsPerNight, 1, currentNight)
+	if nightsSurived >= fliesStartAfter:
+		enemyManager.prepareSpawn("fly", 1.0, 1, ceili(fliesPerNight * (nightsSurived - fliesStartAfter + 1)))
+	if nightsSurived >= wormsStartAfter:
+		enemyManager.prepareSpawn("worm", 1.0, 1, ceili(wormsPerNight * (nightsSurived - wormsStartAfter + 1)))
 	itemsOnFeild = enemyManager.plantStorage.get_children() + enemyManager.defenseStorage.get_children()
 	print("Night: ", currentNight)
 	timer.start()
